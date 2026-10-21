@@ -17,9 +17,6 @@ hl.config({
 	layout = {
 		single_window_aspect_ratio = { 2, 1 },
 	},
-	render = {
-		direct_scanout = 2,
-	},
 	xwayland = {
 		force_zero_scaling = true,
 	},
