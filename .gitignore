@@ -53,6 +53,8 @@ fish/completions/
 
 ### Hyprland ###
 hypr/shaders/
+hypr/hyprbuntu-binds.lua
+
 
 ### Vim ###
 # Swap

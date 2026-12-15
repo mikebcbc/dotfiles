@@ -76,6 +76,9 @@ APT_PKGS=(
     # Hyprland package itself (only for hyprlock, which we disable).
     libsdbus-c++-dev
     libsdbus-c++2
+    # hyprgraphics (Hyprbuntu) needs GIF support; Hyprland 0.57+ needs canberra
+    libgif-dev
+    libcanberra-dev
     # PipeWire Bluetooth AAC
     libspa-0.2-modules-extra
     # satty copy-command uses wl-copy; the Ubuntu satty binary is a GitHub
@@ -139,24 +142,25 @@ else
     # Noctalia owns the bar, notifications, lock, wallpaper, and OSDs.
     HYPRBUNTU_SETUP_PATH="$HOME/.local/bin"
     mkdir -p "$HYPRBUNTU_SETUP_PATH"
-    curl -fsSL -o "$HYPRBUNTU_SETUP_PATH/setup-hyprbuntu.sh" \
-        "https://gitlab.com/kralos/hyprbuntu/-/raw/main/setup-hyprbuntu.sh"
-    chmod +x "$HYPRBUNTU_SETUP_PATH/setup-hyprbuntu.sh"
+    curl -fsSL -o "$HYPRBUNTU_SETUP_PATH/hyprbuntu.sh" \
+        "https://gitlab.com/kralos/hyprbuntu/-/raw/main/hyprbuntu.sh"
+    chmod +x "$HYPRBUNTU_SETUP_PATH/hyprbuntu.sh"
 
     hyprbuntu_log="$(mktemp "${TMPDIR:-/tmp}/hyprbuntu.XXXXXX.log")"
     echo "Hyprbuntu log: $hyprbuntu_log"
-    if ! THEME_PREF=dark \
+    if ! THEME_PREF=none \
         NOTIFICATION_DAEMON_PREF=none \
         HYPRPAPER_SETUP=false \
         HYPRLOCK_SETUP=false \
         HYPRIDLE_SETUP=false \
         HYPRSHOT_SETUP=false \
         SWAYOSD_SETUP=false \
-        THUNAR_SETUP=true \
+        THUNAR_SETUP=false \
         WAYBAR_SETUP=false \
         TUIGREET_SETUP=false \
+        NVIDIA_SETUP=false \
         DISABLE_CONFIRM=true \
-        "$HYPRBUNTU_SETUP_PATH/setup-hyprbuntu.sh" 2>&1 | tee "$hyprbuntu_log"; then
+        "$HYPRBUNTU_SETUP_PATH/hyprbuntu.sh" 2>&1 | tee "$hyprbuntu_log"; then
         echo
         echo "=== Hyprbuntu FAILED (last 60 lines) ==="
         tail -n 60 "$hyprbuntu_log" || true
