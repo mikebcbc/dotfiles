@@ -5,6 +5,9 @@ hl.config({
 		sensitivity = 0.1,
 		accel_profile = "flat",
 		follow_mouse = 0,
+		-- scroll_method = "on_button_down",
+		-- scroll_button_lock = true,
+		-- scroll_button = 274,
 	},
 })
 

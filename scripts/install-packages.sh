@@ -200,6 +200,7 @@ if [[ "$OS" == "Linux" ]]; then
         # AUR packages (installed via yay)
         AUR_PKGS=(
             autojump
+            hypr-sticky-hdr
         )
 
         echo "Installing: ${PACMAN_PKGS[*]}"

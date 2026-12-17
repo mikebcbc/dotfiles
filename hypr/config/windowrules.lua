@@ -1,7 +1,14 @@
 -- Window rules wiki https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 
 -- Generic floating position
-hl.window_rule({ match = { float = true }, center = true, persistent_size = true })
+hl.window_rule({ match = { float = true, title = "^(?!Merframe ).*$" }, center = true, persistent_size = true })
+
+-- Merframe overlay
+hl.window_rule({
+	match = { title = "^(Merframe .*)$" },
+	no_blur = true,
+	center = false,
+})
 
 -- Picture-in-Picture
 hl.window_rule({
@@ -56,11 +63,7 @@ hl.window_rule({
 	workspace = gamingWorkspace,
 })
 
-hl.on("window.active", function()
-	local win = hl.get_active_window()
-	local gameFocused = win ~= nil and win.content_type == "game"
-	hl.config({ ["input.repeat_rate"] = gameFocused and 0 or 25 })
-end)
+
 
 -- Apps
 hl.window_rule({
