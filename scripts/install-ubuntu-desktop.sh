@@ -79,6 +79,8 @@ APT_PKGS=(
     # hyprgraphics (Hyprbuntu) needs GIF support; Hyprland 0.57+ needs canberra
     libgif-dev
     libcanberra-dev
+    # Lua runtime for hypr-sticky-hdr (Hyprland 0.57 searches /usr/local/share/lua/5.5)
+    lua5.5
     # PipeWire Bluetooth AAC
     libspa-0.2-modules-extra
     # satty copy-command uses wl-copy; the Ubuntu satty binary is a GitHub
@@ -180,6 +182,21 @@ else
     echo "Hyprland installed: $(command -v Hyprland)"
     Hyprland --version 2>/dev/null || true
 fi
+
+echo "=== hypr-sticky-hdr (Lua module required by hypr/config/monitors.lua) ==="
+# Not in Ubuntu repos. Same release as the Arch AUR package (install-packages.sh).
+# `make install` puts sticky_hdr.lua at /usr/local/share/lua/5.5/hypr/, which is
+# on Hyprland's package.path, so require("hypr.sticky_hdr") resolves.
+STICKY_HDR_TAG="v0.1.0"
+sticky_hdr_tmp="$(mktemp -d)"
+if git clone --quiet --depth 1 --branch "$STICKY_HDR_TAG" \
+    https://github.com/tyvsmith/hypr-sticky-hdr.git "$sticky_hdr_tmp/hypr-sticky-hdr" && \
+    sudo make -C "$sticky_hdr_tmp/hypr-sticky-hdr" install LUA=lua5.5; then
+    echo "hypr-sticky-hdr ${STICKY_HDR_TAG} installed."
+else
+    report_error "hypr-sticky-hdr install failed — see https://github.com/tyvsmith/hypr-sticky-hdr#from-source"
+fi
+rm -rf "$sticky_hdr_tmp"
 
 echo "=== Noctalia + Noctalia Greeter (official APT repo) ==="
 # https://docs.noctalia.dev/noctalia/getting-started/installation/ — Ubuntu 26.04

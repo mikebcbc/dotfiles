@@ -188,6 +188,7 @@ active_pill_size = 2.5
 capsule = true
 capsule_fill = "on_primary"
 inactive_pill_size = 1.0
+label_source = "name"
 max_label_chars = 20
 pill_scale = 1.0
 show_labels = true

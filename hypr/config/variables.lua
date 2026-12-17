@@ -13,5 +13,5 @@ MONITOR3 = ""
 -- 1 monitor on desktop, so prefer alt-dp monitor when using both on laptop
 PRIMARY_MONITOR = MONITOR2
 
--- Workspaces (binds + workspace rules share this list)
-NAMED_WSPACES = { "Primary", "Coding", "Research" }
+-- Workspaces (binds + workspace rules share this list, left-to-right)
+NAMED_WSPACES = { "Research", "Coding", "Primary" }

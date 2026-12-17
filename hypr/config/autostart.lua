@@ -8,5 +8,5 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("xhost +SI:localuser:root")
     hl.exec_cmd("hyprpm reload")
 
-    hl.dispatch(hl.dsp.focus({ workspace = "name:Primary" }))
+    hl.dispatch(hl.dsp.focus({ workspace = "4" }))
 end)
