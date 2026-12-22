@@ -1,0 +1,6 @@
+# OpenDisplay Linux sender configuration
+# Position of the virtual display: "auto-right", "auto-left", "auto-up", "auto-down", or "x,y"
+position = "auto-left"
+# Encoding runs on the CPU. At 60 fps, moving the display spikes power use enough
+# that the laptop firmware clamps the CPU to ~600 MHz for several seconds.
+max-fps = 30

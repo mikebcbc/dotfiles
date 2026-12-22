@@ -19,15 +19,27 @@ end
 
 local function has_external(except)
 	for _, m in ipairs(hl.get_monitors()) do
-		if m.name ~= "eDP-1" and m.name ~= except then
+		if m.name ~= "eDP-1" and not m.name:match("^od%-") and m.name ~= except then
 			return true
 		end
 	end
 	return false
 end
 
-function set_laptop_monitor(enabled)
+local function laptop_monitor_enabled()
+	for _, m in ipairs(hl.get_monitors()) do
+		if m.name == "eDP-1" then
+			return not m.disabled
+		end
+	end
+	return false
+end
+
+function set_laptop_monitor(enabled, force)
 	if not is_laptop() then
+		return
+	end
+	if not force and enabled == laptop_monitor_enabled() then
 		return
 	end
 	if enabled then
@@ -35,7 +47,7 @@ function set_laptop_monitor(enabled)
 			output = "eDP-1",
 			disabled = false,
 			mode = "preferred",
-			position = "auto",
+			position = "0x0",
 			scale = "1",
 		})
 	else
@@ -46,12 +58,12 @@ end
 -- Laptop panel on, unless the lid is closed and another monitor is present.
 -- `closed` comes from the lid switch when we have it
 -- `except` is an output that's going away (monitor.removed)
-function sync_laptop_monitor(closed, except)
+function sync_laptop_monitor(closed, except, force)
 	if not is_laptop() then
 		return
 	end
 	if closed == nil then
 		closed = lid_closed()
 	end
-	set_laptop_monitor(not (closed and has_external(except)))
+	set_laptop_monitor(not (closed and has_external(except)), force)
 end

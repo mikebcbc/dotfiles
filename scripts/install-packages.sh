@@ -195,6 +195,7 @@ if [[ "$OS" == "Linux" ]]; then
             satty
             yay
             tree-sitter-cli
+            usbmuxd
         )
 
         # AUR packages (installed via yay)
@@ -220,6 +221,39 @@ if [[ "$OS" == "Linux" ]]; then
 
     install_greeter_config
     install_hypr_plugins
+
+    # OpenDisplay (iPad USB monitor for Hyprland)
+    case "$(uname -m)" in
+        x86_64) od_arch="x86_64" ;;
+        aarch64|arm64) od_arch="aarch64" ;;
+        *) od_arch="" ;;
+    esac
+    if [[ -n "$od_arch" ]]; then
+        od_tmp="$(mktemp -d)"
+        od_tarball="od-sender-${od_arch}-unknown-linux-gnu.tar.gz"
+        if curl -fsSL -o "$od_tmp/$od_tarball" \
+            "https://github.com/peetzweg/opendisplay/releases/latest/download/${od_tarball}"; then
+            tar -xzf "$od_tmp/$od_tarball" -C "$od_tmp"
+            od_dir="$od_tmp/od-sender-${od_arch}-unknown-linux-gnu"
+            if [[ -x "$od_dir/install.sh" ]]; then
+                "$od_dir/install.sh" || add_error "OpenDisplay install.sh failed"
+                mkdir -p "$HOME/.config/systemd/user/od-sender@.service.d"
+                cat > "$HOME/.config/systemd/user/od-sender@.service.d/notify.conf" <<'EOF'
+[Service]
+ExecStartPost=-/usr/bin/notify-send -a OpenDisplay -i video-display "OpenDisplay" "USB service started"
+ExecStopPost=-/usr/bin/notify-send -a OpenDisplay -i video-display "OpenDisplay" "USB service stopped"
+EOF
+                systemctl --user daemon-reload 2>/dev/null || true
+                systemctl --user enable --now od-sender@usb.service 2>/dev/null || true
+            else
+                add_error "OpenDisplay install.sh not found in archive"
+            fi
+        else
+            add_error "OpenDisplay download failed — see https://github.com/peetzweg/opendisplay/releases"
+        fi
+        rm -rf "$od_tmp"
+    fi
+
     post_install
 fi
 

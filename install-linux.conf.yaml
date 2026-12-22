@@ -16,6 +16,7 @@
   - ~/.config/Thunar
   - ~/.config/xfce4/xfconf/xfce-perchannel-xml
   - ~/.config/pipewire/pipewire.conf.d
+  - ~/.config/opendisplay
   - ~/.local/lib/ladspa
 - shell:
   - ['[ -L "$HOME/.config/hypr" ] || rm -rf "$HOME/.config/hypr"', Replace Hyprbuntu hypr dir so the repo symlink can take over]
@@ -27,9 +28,11 @@
     ~/.config/hypr: hypr
     ~/.config/lazygit/config.yml: lazygit/config.yml
     ~/.config/noctalia/config.toml: noctalia/config.toml
+    ~/.local/share/noctalia/plugins/opendisplay: noctalia/plugins/opendisplay
     ~/.config/satty/config.toml: satty/config.toml
     ~/.config/uwsm/env: uwsm/env
     ~/.config/xdg-desktop-portal/portals.conf: xdg-desktop-portal/portals.conf
     ~/.config/Thunar/uca.xml: thunar/uca.xml
     ~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml: thunar/thunar.xml
     ~/.config/pipewire/pipewire.conf.d/99-rnnoise.conf: pipewire/pipewire.conf.d/99-rnnoise.conf
+    ~/.config/opendisplay/sender.toml: opendisplay/sender.toml

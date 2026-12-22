@@ -1,0 +1,12 @@
+id = "mikec/opendisplay"
+name = "OpenDisplay side toggle"
+version = "1.0.0"
+plugin_api = 3
+author = "mikec"
+license = "MIT"
+icon = "device-tablet"
+description = "Bar button that flips the iPad between left and right; shown only while OpenDisplay is connected"
+
+[[widget]]
+id = "side"
+entry = "side.luau"

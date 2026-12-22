@@ -5,7 +5,7 @@ ui_scale = 1.20
 background_opacity = 0.3
 center = [ "workspaces", "spacer_1", "active_window" ]
 concave_edge_corners = true
-end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "session" ]
+end = [ "media", "spacer_1", "ipad_side", "tray", "notifications", "network", "volume", "session" ]
 font_family = "Inconsolata Nerd Font Mono"
 margin_edge = 0
 margin_ends = 0
@@ -42,7 +42,7 @@ show_dots = true
 smart_auto_hide = true
 
 [plugins]
-enabled = [ "noctalia/bitwarden" ]
+enabled = [ "noctalia/bitwarden", "mikec/opendisplay" ]
 
 [idle]
 behavior_order = [ "lock", "screen-off", "suspend" ]
@@ -179,6 +179,11 @@ type = "sysmon"
 [widget.tray]
 capsule = true
 capsule_fill = "on_secondary"
+
+# Local plugin (noctalia/plugins/opendisplay): only visible while the iPad is connected
+[widget.ipad_side]
+color = "secondary"
+type = "mikec/opendisplay:side"
 
 [widget.volume]
 color = "secondary"

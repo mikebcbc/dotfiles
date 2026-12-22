@@ -130,5 +130,8 @@ if status is-interactive
             alias update='sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y'
             alias jctl='journalctl -p 3 -xb'
         end
+
+        # OpenDisplay (iPad USB monitor for Hyprland)
+        alias opendisplay='od-sender run --usb'
     end
 end

@@ -193,9 +193,15 @@ end, { locked = true })
 hl.bind("switch:off:Lid Switch", function()
 	sync_laptop_monitor(false)
 end, { locked = true })
-hl.on("monitor.added", function()
+hl.on("monitor.added", function(mon)
 	sync_laptop_monitor()
+	if mon and mon.name and mon.name:match("^od%-") then
+		hl.exec_cmd('notify-send -a OpenDisplay -i video-display "OpenDisplay" "iPad display connected"')
+	end
 end)
 hl.on("monitor.removed", function(mon)
 	sync_laptop_monitor(nil, mon and mon.name)
+	if mon and mon.name and mon.name:match("^od%-") then
+		hl.exec_cmd('notify-send -a OpenDisplay -i video-display "OpenDisplay" "iPad display disconnected"')
+	end
 end)

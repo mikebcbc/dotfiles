@@ -37,4 +37,4 @@ hl.monitor({
 })
 
 -- Figure out what to do with laptop monitor (closed/opened)
-sync_laptop_monitor()
+sync_laptop_monitor(nil, nil, true)

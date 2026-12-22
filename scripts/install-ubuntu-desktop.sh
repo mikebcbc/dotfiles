@@ -86,6 +86,8 @@ APT_PKGS=(
     # satty copy-command uses wl-copy; the Ubuntu satty binary is a GitHub
     # release with no dependency resolution, so install wl-clipboard explicitly.
     wl-clipboard
+    # OpenDisplay (iPad USB monitor for Hyprland)
+    usbmuxd
 )
 
 sudo apt-get install -y "${APT_PKGS[@]}"
